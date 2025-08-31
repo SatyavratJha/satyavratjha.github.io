@@ -1,0 +1,16 @@
+{
+  "files": {
+    "main.css": "/satyavratjha.github.io/static/css/main.4e8ab719.css",
+    "main.js": "/satyavratjha.github.io/static/js/main.7094228a.js",
+    "static/js/453.8e591ac9.chunk.js": "/satyavratjha.github.io/static/js/453.8e591ac9.chunk.js",
+    "static/media/Satyavrat_Jha2.jpg": "/satyavratjha.github.io/static/media/Satyavrat_Jha2.1947a33b508a6f2981cd.jpg",
+    "index.html": "/satyavratjha.github.io/index.html",
+    "main.4e8ab719.css.map": "/satyavratjha.github.io/static/css/main.4e8ab719.css.map",
+    "main.7094228a.js.map": "/satyavratjha.github.io/static/js/main.7094228a.js.map",
+    "453.8e591ac9.chunk.js.map": "/satyavratjha.github.io/static/js/453.8e591ac9.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.4e8ab719.css",
+    "static/js/main.7094228a.js"
+  ]
+}
