@@ -1,25 +1,637 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <!-- <link rel="icon" href="%PUBLIC_URL%/favicon.ico" /> -->
-    <link rel="icon" href="%PUBLIC_URL%/Satyavrat_Jha2.jpg" type="image/png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <meta
-      name="description"
-      content="Satyavrat Jha - Middleware Admin transitioning to Software Development"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <title>Satyavrat - Software Developer</title>
-  </head>
-  <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satyavrat Jha — Full Stack Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B2545;
+    --navy-mid: #1B4F8A;
+    --sky: #3A86D4;
+    --sky-light: #D6E8F8;
+    --accent: #E85D04;
+    --accent-light: #FFF1E8;
+    --gray-50: #F8F9FB;
+    --gray-100: #EEF1F5;
+    --gray-200: #D5DCE8;
+    --gray-400: #8896A7;
+    --gray-600: #475569;
+    --gray-800: #1E293B;
+    --text: #0F172A;
+    --green: #0D6E4F;
+    --green-light: #E6F5EE;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-50);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11,37,69,0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 56px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  nav .logo {
+    font-family: 'DM Serif Display', serif;
+    color: white; font-size: 1.2rem; letter-spacing: 0.02em;
+  }
+  nav ul { list-style: none; display: flex; gap: 0.25rem; }
+  nav ul li a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em;
+    text-transform: uppercase; padding: 0.4rem 0.75rem;
+    border-radius: 6px; transition: all 0.2s;
+  }
+  nav ul li a:hover { color: white; background: rgba(255,255,255,0.1); }
+  .nav-cta {
+    background: var(--sky) !important;
+    color: white !important; border-radius: 6px !important;
+  }
+  .nav-cta:hover { background: var(--navy-mid) !important; }
+
+  /* ── HERO ── */
+  header {
+    background: linear-gradient(135deg, var(--navy) 0%, #1B3A6B 60%, #1B4F8A 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner { position: relative; max-width: 800px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.3rem 1rem;
+    border-radius: 100px; margin-bottom: 1.25rem;
+  }
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    color: white; line-height: 1.1; margin-bottom: 0.5rem;
+  }
+  header .tagline {
+    font-size: 1.05rem; color: rgba(255,255,255,0.75);
+    margin-bottom: 2rem; font-weight: 300;
+  }
+  .contact-strip {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    justify-content: center; margin-bottom: 2rem;
+  }
+  .contact-chip {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.9); padding: 0.35rem 0.85rem;
+    border-radius: 100px; font-size: 0.82rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .contact-chip:hover { background: rgba(255,255,255,0.2); color: white; }
+  .contact-chip svg { width: 14px; height: 14px; flex-shrink: 0; }
+  .hero-links { display: flex; gap: 1rem; justify-content: center; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent); color: white;
+    padding: 0.65rem 1.5rem; border-radius: 8px;
+    font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; transition: all 0.2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: #c94e00; transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent; color: white;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 0.65rem 1.5rem; border-radius: 8px;
+    font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 3.5rem 0; }
+  section:not(:last-child) { border-bottom: 1px solid var(--gray-200); }
+
+  .section-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--sky); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem; color: var(--navy); margin-bottom: 2rem;
+    line-height: 1.2;
+  }
+
+  /* ── SUMMARY ── */
+  .summary-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-left: 4px solid var(--navy-mid);
+    border-radius: 10px; padding: 1.75rem 2rem;
+    font-size: 1rem; line-height: 1.8; color: var(--gray-600);
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .skill-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: 10px; padding: 1.25rem 1.5rem;
+    transition: all 0.25s;
+  }
+  .skill-card:hover { border-color: var(--sky); box-shadow: 0 4px 20px rgba(58,134,212,0.12); }
+  .skill-card-label {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gray-400); margin-bottom: 0.6rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .skill-tag {
+    background: var(--sky-light); color: var(--navy-mid);
+    font-size: 0.78rem; font-weight: 500;
+    padding: 0.25rem 0.65rem; border-radius: 100px;
+  }
+  .skill-tag.hot { background: var(--accent-light); color: var(--accent); }
+
+  /* ── EXPERIENCE ── */
+  .company-header {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;
+  }
+  .company-logo {
+    width: 48px; height: 48px; border-radius: 10px;
+    background: var(--navy); display: flex; align-items: center;
+    justify-content: center; flex-shrink: 0;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem; color: white; font-weight: 700;
+  }
+  .company-info h3 { font-size: 1.1rem; font-weight: 600; color: var(--navy); }
+  .company-info p { font-size: 0.82rem; color: var(--gray-400); margin-top: 2px; }
+
+  .timeline { position: relative; padding-left: 2rem; margin-top: 1.5rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 8px; top: 0; bottom: 0;
+    width: 2px; background: var(--gray-200);
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-dot {
+    position: absolute; left: -1.75rem; top: 4px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--navy-mid); border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--navy-mid);
+  }
+  .role-header {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .role-title { font-size: 1rem; font-weight: 600; color: var(--navy); }
+  .role-badge {
+    font-size: 0.74rem; font-weight: 500;
+    background: var(--sky-light); color: var(--navy-mid);
+    padding: 0.2rem 0.65rem; border-radius: 100px;
+  }
+  .achievements { list-style: none; padding: 0; }
+  .achievements li {
+    position: relative; padding-left: 1.25rem;
+    margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--gray-600);
+    line-height: 1.6;
+  }
+  .achievements li::before {
+    content: '▸'; position: absolute; left: 0;
+    color: var(--sky); font-size: 0.75rem; top: 3px;
+  }
+
+  /* ── AWARDS ── */
+  .awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .award-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: 10px; padding: 1.25rem;
+    display: flex; flex-direction: column; gap: 0.4rem;
+    transition: all 0.2s;
+  }
+  .award-card:hover { border-color: var(--accent); box-shadow: 0 4px 16px rgba(232,93,4,0.1); }
+  .award-icon {
+    font-size: 1.4rem; margin-bottom: 0.25rem;
+  }
+  .award-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+  .award-meta { font-size: 0.78rem; color: var(--gray-400); }
+
+  /* ── EDUCATION ── */
+  .edu-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: 10px; padding: 1.5rem 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .edu-logo {
+    width: 56px; height: 56px; border-radius: 10px;
+    background: var(--green); display: flex; align-items: center;
+    justify-content: center; font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem; color: white; flex-shrink: 0;
+  }
+  .edu-info h3 { font-size: 1rem; font-weight: 600; color: var(--navy); }
+  .edu-info p { font-size: 0.85rem; color: var(--gray-400); margin-top: 4px; }
+  .edu-cgpa {
+    margin-left: auto;
+    background: var(--green-light); color: var(--green);
+    font-weight: 600; font-size: 0.85rem;
+    padding: 0.4rem 1rem; border-radius: 8px;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .project-card {
+    background: white; border: 1px solid var(--gray-200);
+    border-radius: 12px; padding: 1.5rem;
+    transition: all 0.25s; display: flex; flex-direction: column;
+  }
+  .project-card:hover { border-color: var(--navy-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(11,37,69,0.1); }
+  .project-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--navy); margin-bottom: 0.5rem; }
+  .project-card p { font-size: 0.85rem; color: var(--gray-600); line-height: 1.6; flex: 1; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
+  .stack-tag {
+    background: var(--gray-100); color: var(--gray-600);
+    font-size: 0.73rem; font-weight: 500;
+    padding: 0.2rem 0.5rem; border-radius: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2rem;
+    font-size: 0.82rem;
+  }
+  footer a { color: var(--sky); text-decoration: none; }
+
+  /* ── PRINT ── */
+  @media print {
+    nav, .hero-links, footer { display: none; }
+    body { background: white; }
+    section { padding: 1.5rem 0; }
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    nav ul { display: none; }
+    .contact-strip { gap: 0.5rem; }
+    .edu-cgpa { margin-left: 0; }
+  }
+
+  /* collapsible */
+  .collapsible-toggle {
+    background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem; color: var(--sky); font-weight: 500;
+    padding: 0.5rem 0; margin-top: 0.5rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .collapsible-toggle svg { transition: transform 0.25s; }
+  .collapsible-toggle.open svg { transform: rotate(180deg); }
+  .collapsible-content { overflow: hidden; transition: max-height 0.35s ease; }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">Satyavrat Jha</span>
+  <ul>
+    <li><a href="#summary">Summary</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="mailto:satyavratjha95@gmail.com" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="hero-inner">
+    <span class="hero-badge">Open to Full Stack Opportunities</span>
+    <h1>Satyavrat Jha</h1>
+    <p class="tagline">Full Stack Engineer · Java · Spring Boot · React.js · 6+ Years at TCS</p>
+
+    <div class="contact-strip">
+      <a class="contact-chip" href="tel:+919654814155">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +91 96548 14155
+      </a>
+      <a class="contact-chip" href="mailto:satyavratjha95@gmail.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        satyavratjha95@gmail.com
+      </a>
+      <a class="contact-chip" href="https://www.linkedin.com/in/satyavrat-jha-07892b98/" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn Profile
+      </a>
+      <a class="contact-chip" href="https://github.com/SatyavratJha" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+        GitHub Profile
+      </a>
+      <a class="contact-chip" href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Indore, India
+      </a>
+    </div>
+
+    <div class="hero-links">
+      <a class="btn-primary" href="mailto:satyavratjha95@gmail.com">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get In Touch
+      </a>
+      <a class="btn-outline" href="https://www.linkedin.com/in/satyavrat-jha-07892b98/" target="_blank">
+        View LinkedIn
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="container reveal">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">Professional Summary</h2>
+    <div class="summary-card">
+      Full Stack Engineer with <strong>6+ years at Tata Consultancy Services</strong>, combining 2 years of React.js
+      front-end development and 4+ years of Middleware Administration across enterprise platforms.
+      Built single-page applications, integrated REST APIs, managed JBoss/Apache server infrastructure,
+      automated operations via Bash scripting, and maintained a <strong>100% ticket resolution record</strong>
+      as Point of Contact for multiple mission-critical client applications. Now targeting Full Stack roles
+      (Java · Spring Boot · React.js) to leverage holistic software delivery expertise in product-driven organizations.
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container reveal">
+    <p class="section-label">What I Bring</p>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-label">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Java (Core)</span>
+          <span class="skill-tag hot">JavaScript (ES6+)</span>
+          <span class="skill-tag">SQL / PL/SQL</span>
+          <span class="skill-tag">HTML5</span>
+          <span class="skill-tag">CSS3</span>
+          <span class="skill-tag">Bash Scripting</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Frameworks & Libraries</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">React.js</span>
+          <span class="skill-tag hot">Spring Boot</span>
+          <span class="skill-tag">Redux</span>
+          <span class="skill-tag">Hibernate</span>
+          <span class="skill-tag">React Material UI</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag hot">Oracle DB</span>
+          <span class="skill-tag hot">MongoDB</span>
+          <span class="skill-tag">SQL Tuning</span>
+          <span class="skill-tag">Schema Design</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Middleware & Servers</div>
+        <div class="skill-tags">
+          <span class="skill-tag">JBoss App Server</span>
+          <span class="skill-tag">Apache Web Server</span>
+          <span class="skill-tag">REST APIs</span>
+          <span class="skill-tag">Log Analysis</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">DevOps & Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Git / GitHub</span>
+          <span class="skill-tag">CI/CD</span>
+          <span class="skill-tag">Linux</span>
+          <span class="skill-tag">Postman</span>
+          <span class="skill-tag">RCA</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-label">Methodologies</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Agile / Scrum</span>
+          <span class="skill-tag">Kanban</span>
+          <span class="skill-tag">SDLC</span>
+          <span class="skill-tag">Unit Testing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container reveal">
+    <p class="section-label">Career History</p>
+    <h2 class="section-title">Work Experience</h2>
+
+    <div class="company-header">
+      <div class="company-logo">TCS</div>
+      <div class="company-info">
+        <h3>Tata Consultancy Services Ltd.</h3>
+        <p>Indore, India · January 2020 – Present</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <!-- Role 1 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="role-header">
+          <span class="role-title">Middleware Administrator (L0 Support)</span>
+          <span class="role-badge">Jan 2022 – Present</span>
+        </div>
+        <ul class="achievements">
+          <li>Administered JBoss Application Server and Apache Web Server for multiple enterprise client applications including GE.</li>
+          <li>Achieved <strong>100% incident resolution rate</strong> as Point of Contact (POC) managing end-to-end ticket lifecycle.</li>
+          <li>Performed log analysis, heap dump generation, and root cause analysis (RCA) for production incidents, reducing MTTR.</li>
+          <li>Monitored CPU/memory performance metrics and resolved bottlenecks, improving overall system uptime.</li>
+          <li>Built Bash automation scripts to eliminate repetitive operational tasks, reducing manual effort by ~40%.</li>
+          <li>Upgraded, installed, and configured JBoss servers across Dev / QA / Production environments.</li>
+          <li>Conducted Knowledge Transfer sessions and authored technical documentation for 5+ projects.</li>
+          <li>Delivered weekly/daily status reports to GE management, onsite teams, and direct clients.</li>
+        </ul>
+      </div>
+
+      <!-- Role 2 -->
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="role-header">
+          <span class="role-title">React Developer</span>
+          <span class="role-badge">Jan 2020 – Dec 2021</span>
+        </div>
+        <ul class="achievements">
+          <li>Developed and maintained single-page applications (SPAs) using React.js and Redux.</li>
+          <li>Built reusable component library with React Material UI, accelerating feature development velocity.</li>
+          <li>Constructed dynamic, responsive UIs with HTML5, CSS3, and JavaScript (ES6+) for desktop and mobile.</li>
+          <li>Integrated REST APIs for seamless front-end/back-end data communication using JSON.</li>
+          <li>Wrote unit tests to ensure code quality and reduce production bugs.</li>
+          <li>Collaborated with cross-functional teams (BAs, PMs, QA) using Git for version control.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container reveal">
+    <p class="section-label">What I've Built</p>
+    <h2 class="section-title">Key Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <h4>Full Stack Employee App</h4>
+        <p>Spring Boot REST API with React.js frontend, H2/Oracle DB, and full CRUD operations. Deployed on GitHub with Postman test collection.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Spring Boot</span>
+          <span class="stack-tag">React.js</span>
+          <span class="stack-tag">Oracle DB</span>
+          <span class="stack-tag">REST API</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <h4>Middleware Automation Suite</h4>
+        <p>Bash scripts for JBoss server health checks, automated log archiving, and scheduled restarts. Reduced manual ops effort by ~40% in production.</p>
+        <div class="project-stack">
+          <span class="stack-tag">Bash</span>
+          <span class="stack-tag">JBoss</span>
+          <span class="stack-tag">Linux</span>
+          <span class="stack-tag">Automation</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <h4>SPA Dashboard (TCS Internal)</h4>
+        <p>Interactive operational reporting dashboard built with React, Redux, and REST API integrations. Used by internal teams for live status monitoring.</p>
+        <div class="project-stack">
+          <span class="stack-tag">React.js</span>
+          <span class="stack-tag">Redux</span>
+          <span class="stack-tag">REST API</span>
+          <span class="stack-tag">Material UI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container reveal">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-card">
+      <div class="edu-logo">AU</div>
+      <div class="edu-info">
+        <h3>B.Tech — Computer Science & Engineering</h3>
+        <p>Amity University, Noida · 2014 – 2018</p>
+      </div>
+      <div class="edu-cgpa">CGPA 6.71</div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="container reveal">
+    <p class="section-label">Recognition</p>
+    <h2 class="section-title">Awards & Achievements</h2>
+    <div class="awards-grid">
+      <div class="award-card">
+        <div class="award-icon">🏆</div>
+        <div class="award-name">Service & Commitment Award</div>
+        <div class="award-meta">TCS · 3 Years (Jan 2023) · 5 Years (Jan 2025)</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">⚡</div>
+        <div class="award-name">On The Spot Awards</div>
+        <div class="award-meta">TCS · Oct 2022 · May 2022 · Jun 2023</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">🚀</div>
+        <div class="award-name">Special Initiative Awards</div>
+        <div class="award-meta">Jan 2023 · Mar 2024 · Oct 2025 · Apr 2026</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">⭐</div>
+        <div class="award-name">Special Achievement Award</div>
+        <div class="award-meta">TCS · March 2023</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">📊</div>
+        <div class="award-name">STEP+ Assessment</div>
+        <div class="award-meta">Score 1244/1581 · Level 9 · Mar 2023</div>
+      </div>
+      <div class="award-card">
+        <div class="award-icon">🌐</div>
+        <div class="award-name">CEFR English Level</div>
+        <div class="award-meta">B2 (Upper Intermediate) — Strong professional communication</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Satyavrat Jha · <a href="mailto:satyavratjha95@gmail.com">satyavratjha95@gmail.com</a> · +91 9654814155</p>
+  <p style="margin-top: 0.5rem;">
+    <a href="https://www.linkedin.com/in/satyavrat-jha-07892b98/" target="_blank">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="https://github.com/SatyavratJha" target="_blank">GitHub</a>
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => observer.observe(r));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav ul li a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'white' : '';
+    });
+  });
+</script>
+</body>
 </html>
